@@ -1,4 +1,4 @@
-from diagnosis_data import questions, jobs, results
+from diagnosis_data import questions, jobs, results, job_descriptions
 
 
 def main():
@@ -31,13 +31,46 @@ def main():
 
     max_score = max(scores.values())
 
-    print("\n=== 診断結果 ===")
+    # 最も点数が高い職業を確認する
+    top_jobs = []
 
     for job, score in scores.items():
         if score == max_score:
-            print(f"あなたは{job}タイプです！")
-            print(results[job])
+            top_jobs.append(job)
 
+    # 同点の場合、職業を選択する
+    if len(top_jobs) > 1:
+        print("\n=== 同点の職業 ===")
+        print("複数の職業が同じ点数になりました。")
+
+        for i, job in enumerate(top_jobs, 1):
+            print(f"{i}. {job}")
+
+        while True:
+            answer = input("選びたい職業の番号を入力してください：")
+
+            if answer.isdigit():
+                answer = int(answer)
+
+                if 1 <= answer <= len(top_jobs):
+                    selected_job = top_jobs[answer - 1]
+                    break
+
+            print("正しい番号を入力してください。")
+
+    else:
+        selected_job = top_jobs[0]
+
+    # 診断結果を表示する
+    print("\n=== 診断結果 ===")
+    print(f"あなたは{selected_job}タイプです！")
+    print(results[selected_job])
+
+    # 選ばれた職業の説明を表示する
+    print("\n=== あなたの冒険 ===")
+    print(job_descriptions[selected_job])
+
+    # 各職業のポイントを表示する
     print("\n=== 各職業のポイント ===")
 
     for job, score in scores.items():
